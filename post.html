@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ໂພສຂໍ້ມູນຂອງຂ້ອຍ | ຫາຄູ່ຮັກ 💖</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Lao', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ff9a8b);
+      min-height: 100vh;
+      padding: 20px;
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated hearts background */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      animation: float 6s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .post-container {
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255, 255, 255, 0.90);
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+      overflow: hidden;
+      backdrop-filter: blur(15px);
+      position: relative;
+      z-index: 10;
+      margin: 20px auto;
+      padding: 25px;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+    }
+
+    .post-container:hover {
+      transform: scale(1.02);
+    }
+
+    .post-header {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffafaf);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      border-radius: 20px;
+    }
+
+    .post-header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .form-group input[type="file"],
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ffafbd;
+      border-radius: 10px;
+      font-family: 'Noto Sans Lao', sans-serif;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input[type="file"]:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #ff6b6b;
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-post {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 19px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+    }
+
+    .btn-post:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(255, 107, 107, 0.7);
+    }
+
+    .back-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn i {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated hearts background -->
+  <div class="hearts" id="hearts-container"></div>
+
+  <div class="post-container">
+    <div class="post-header">
+      <h1><i class="fas fa-cloud-upload-alt"></i> ໂພສເນື້ອຫາຂອງຂ້ອຍ</h1>
+      <p>ແບ່ງປັນຮູບພາບ ຫຼື ວິດີໂອສຳລັບຜູ້ໃຊ້ງານອື່ນ</p>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">
+      <i class="fas fa-arrow-left"></i> ກັບໄປ
+    </button>
+
+    <form id="postForm">
+      <div class="form-group">
+        <label for="postDescription">ຄຳອະທິບາຍ (<i>optional</i>)</label>
+        <textarea id="postDescription" placeholder="ຂຽນບາງຄຳອະທິບາຍກ່ຽວກັບຮູບພາບ ຫຼື ວິດີໂອຂອງເຈົ້າ..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="postFile">ເລືອກຮູບພາບ ຫຼື ວິດີໂອ</label>
+        <input type="file" id="postFile" accept="image/*,video/*" required>
+      </div>
+
+      <button type="submit" class="btn-post">
+        <i class="fas fa-paper-plane"></i> ໂພສສາທາລະນະ
+      </button>
+    </form>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    // Create animated hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      const heartCount = 20;
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('i');
+        heart.classList.add('fas', 'fa-heart', 'heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        heart.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(heart);
+      }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      createHearts();
+    });
+
+    function goBack() {
+      window.history.back();
+    }
+
+    // Submit post to Firebase
+    document.getElementById('postForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const fileInput = document.getElementById('postFile');
+      const description = document.getElementById('postDescription').value;
+
+      if (!fileInput.files[0]) {
+        alert('ກະລຸນາເລືອກຮູບພາບ ຫຼື ວິດີໂອກ່ອນ');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const user = firebase.auth().currentUser;
+
+      if (!user) {
+        alert('ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນ');
+        window.location.href = 'login.html';
+        return;
+      }
+
+      // Create a reference to the file in Firebase Storage
+      const storage = firebase.storage();
+      const storageRef = storage.ref();
+      const fileName = `${Date.now()}_${user.uid}_${file.name}`;
+      const fileRef = storageRef.child(`posts/${fileName}`);
+
+      // Show upload progress
+      const progressBar = document.createElement('div');
+      progressBar.id = 'upload-progress';
+      progressBar.style.width = '100%';
+      progressBar.style.height = '4px';
+      progressBar.style.background = '#eee';
+      progressBar.style.marginTop = '10px';
+      const progressInner = document.createElement('div');
+      progressInner.style.width = '0%';
+      progressInner.style.height = '100%';
+      progressInner.style.background = '#ff6b6b';
+      progressBar.appendChild(progressInner);
+      document.querySelector('.form-group:last-child').appendChild(progressBar);
+
+      // Upload file to Firebase Storage
+      const uploadTask = fileRef.put(file);
+
+      uploadTask.on('state_changed',
+        function(snapshot) {
+          // Progress function
+          const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+          progressInner.style.width = progress + '%';
+        },
+        function(error) {
+          console.error('Upload failed:', error);
+          alert('ເກີດຂໍ້ຜິດພາດໃນການອັບໂຫຼດ: ' + error.message);
+        },
+        function() {
+          // Success function
+          uploadTask.snapshot.ref.getDownloadURL().then(function(downloadURL) {
+            // Save post data to Firestore
+            const db = firebase.firestore();
+            const postRef = db.collection('posts').doc();
+
+            postRef.set({
+              id: postRef.id,
+              userId: user.uid,
+              userName: '', // Will get from user profile
+              userProfilePic: '', // Will get from user profile
+              mediaUrl: downloadURL,
+              mediaType: file.type.startsWith('image') ? 'image' : 'video',
+              description: description,
+              timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+              likes: [],
+              comments: []
+            }).then(() => {
+              alert('ໂພສສຳເລັດ!');
+              window.location.href = 'feed.html';
+            }).catch(error => {
+              console.error('Error saving post:', error);
+              alert('ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຂໍ້ມູນ: ' + error.message);
+            });
+          });
+        }
+      );
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ຫ້ອງແຊ້ດ | ຫາຄູ່ຮັກ 💖</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Lao', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ff9a8b);
+      min-height: 100vh;
+      padding: 20px;
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated hearts background */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      animation: float 6s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .chat-container {
+      width: 100%;
+      max-width: 1200px;
+      background: rgba(255, 255, 255, 0.90);
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+      overflow: hidden;
+      backdrop-filter: blur(15px);
+      position: relative;
+      z-index: 10;
+      margin: 20px auto;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+      display: flex;
+      height: 80vh;
+    }
+
+    .chat-container:hover {
+      transform: scale(1.02);
+    }
+
+    .sidebar {
+      width: 300px;
+      background: #f0f2f5;
+      border-right: 1px solid #e0e0e0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar-header {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+      color: white;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar-header:before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+      animation: rotate 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .sidebar-search {
+      padding: 15px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: none;
+      border-radius: 20px;
+      font-size: 16px;
+      background: white;
+      position: relative;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .search-box:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #ff6b6b;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+    }
+
+    .conversations {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .conversation-item {
+      display: flex;
+      align-items: center;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .conversation-item:hover {
+      background: #e4e6e9;
+    }
+
+    .conversation-item.active {
+      background: #d8dbdf;
+    }
+
+    .conversation-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      margin-right: 15px;
+      object-fit: cover;
+      position: relative;
+    }
+
+    .online-status {
+      width: 12px;
+      height: 12px;
+      background: #4CAF50;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border: 2px solid white;
+    }
+
+    .offline-status {
+      width: 12px;
+      height: 12px;
+      background: #999;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      border: 2px solid white;
+    }
+
+    .conversation-info {
+      flex: 1;
+    }
+
+    .conversation-name {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .conversation-preview {
+      font-size: 14px;
+      color: #666;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .conversation-time {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #f0f2f5;
+    }
+
+    .chat-header {
+      background: #e4e6e9;
+      padding: 15px 20px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #d8dbdf;
+    }
+
+    .chat-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-left: 15px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 10px 15px;
+      margin-bottom: 10px;
+      border-radius: 18px;
+      position: relative;
+      word-wrap: break-word;
+    }
+
+    .message.sent {
+      align-self: flex-end;
+      background: #0084ff;
+      color: white;
+      border-bottom-right-radius: 5px;
+    }
+
+    .message.received {
+      align-self: flex-start;
+      background: #e4e6e9;
+      color: #333;
+      border-bottom-left-radius: 5px;
+    }
+
+    .message-time {
+      font-size: 11px;
+      color: #999;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .chat-input-area {
+      background: #e4e6e9;
+      padding: 15px;
+      display: flex;
+      align-items: center;
+      border-top: 1px solid #d8dbdf;
+    }
+
+    .message-input {
+      flex: 1;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      background: white;
+      margin-right: 10px;
+    }
+
+    .message-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #0084ff;
+    }
+
+    .send-button {
+      background: #0084ff;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      transition: background 0.3s ease;
+    }
+
+    .send-button:hover {
+      background: #0066cc;
+    }
+
+    .back-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-right: 15px;
+    }
+
+    .back-btn i {
+      margin-right: 5px;
+    }
+
+    .online-users-list {
+      padding: 15px;
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .online-users-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    .online-user-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .online-user-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .online-user-name {
+      font-size: 14px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated hearts background -->
+  <div class="hearts" id="hearts-container"></div>
+
+  <div class="chat-container">
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-comments"></i> ຫ້ອງແຊ້ດ</h2>
+        <p>ສົນທະນາກັບຄົນທີ່ຖືກໃຈ</p>
+      </div>
+
+      <div class="sidebar-search">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-box" placeholder="ຄົ້ນຫາຫ້ອງແຊ້ດ...">
+      </div>
+
+      <div class="conversations">
+        <div class="conversation-item active" onclick="selectConversation('user1')">
+          <div class="conversation-avatar">
+            <img src="https://via.placeholder.com/50" alt="ຮູບໂປຣຟາຍ">
+            <div class="online-status"></div>
+          </div>
+          <div class="conversation-info">
+            <div class="conversation-name">ນ້ອງອົມ</div>
+            <div class="conversation-preview">ສະບາຍດີ, ມື້ນີ້ເຈົ້າເປັນໄງໄດ້?</div>
+          </div>
+          <div class="conversation-time">10:30</div>
+        </div>
+
+        <div class="conversation-item" onclick="selectConversation('user2')">
+          <div class="conversation-avatar">
+            <img src="https://via.placeholder.com/50" alt="ຮູບໂປຣຟາຍ">
+            <div class="online-status"></div>
+          </div>
+          <div class="conversation-info">
+            <div class="conversation-name">ພີ່ນ້ອຍ</div>
+            <div class="conversation-preview">ຂອບໃຈສຳລັບການພົບກັນມື້ວານນີ້</div>
+          </div>
+          <div class="conversation-time">09:15</div>
+        </div>
+
+        <div class="conversation-item" onclick="selectConversation('user3')">
+          <div class="conversation-avatar">
+            <img src="https://via.placeholder.com/50" alt="ຮູບໂປຣຟາຍ">
+            <div class="offline-status"></div>
+          </div>
+          <div class="conversation-info">
+            <div class="conversation-name">ນ້ອງຕົ້ງ</div>
+            <div class="conversation-preview">ພາກັນໄປກິນເຂົ້າແລ້ວກັນເມື່ອໃດ?</div>
+          </div>
+          <div class="conversation-time">ຍືນຍົງ</div>
+        </div>
+      </div>
+
+      <div class="online-users-list">
+        <div class="online-users-title">ຜູ້ໃຊ້ງານທີ່ອອນລາຍ (<span id="online-count">2</span>)</div>
+        <div class="online-user-item">
+          <img src="https://via.placeholder.com/30" alt="ຮູບໂປຣຟາຍ" class="online-user-avatar">
+          <span class="online-user-name">ນ້ອງອົມ</span>
+        </div>
+        <div class="online-user-item">
+          <img src="https://via.placeholder.com/30" alt="ຮູບໂປຣຟາຍ" class="online-user-avatar">
+          <span class="online-user-name">ພີ່ນ້ອຍ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-area">
+      <div class="chat-header">
+        <button class="back-btn" onclick="goBack()">
+          <i class="fas fa-arrow-left"></i> ກັບໄປ
+        </button>
+        <div class="chat-title">ນ້ອງອົມ</div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="message received">
+          ສະບາຍດີ! ຂອບໃຈທີ່ສົນໃຈຂ້ອຍ 😊
+          <div class="message-time">10:25</div>
+        </div>
+        <div class="message sent">
+          ສະບາຍດີນ້ອງອົມ! ພວກເຮົາບໍ່ຄິດວ່າຈະພົບກັນໄດ້ວັນນີ້ ເປັນຄົນດຽວກັນທີ່ຂ້ອຍຄິດຫາຕະຫຼອດເວລາ 💖
+          <div class="message-time">10:26</div>
+        </div>
+        <div class="message received">
+          ຂ້ອຍກໍຄິດເຖິງພີ່ຄືກັນ ຂ້ອຍກຳລັງຢູ່ຮ້ານຂາຍເຄືອງຢູ່ ເຈົ້າຢູ່ໃສ?
+          <div class="message-time">10:27</div>
+        </div>
+        <div class="message sent">
+          ຂ້ອຍກຳລັງຢູ່ໂຮງງານ ແຕ່ຄິດຫານ້ອງຕະຫຼອດເວລາ ເຈົ້າມາເມືອງນີ້ເທື່ອທີ່ໃດແລ້ວ?
+          <div class="message-time">10:28</div>
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" class="message-input" id="messageInput" placeholder="ພິມຂໍ້ຄວາມ..." onkeypress="handleKeyPress(event)">
+        <button class="send-button" onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    // Create animated hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      const heartCount = 20;
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('i');
+        heart.classList.add('fas', 'fa-heart', 'heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        heart.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(heart);
+      }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      createHearts();
+      loadUserProfile();
+    });
+
+    // Load user profile data
+    function loadUserProfile() {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          // Load user data from database
+          const db = firebase.firestore();
+          db.collection("users").doc(user.uid).get().then(doc => {
+            if (doc.exists) {
+              const userData = doc.data();
+              // Update UI with user data if needed
+            }
+          });
+        } else {
+          // If not logged in, redirect to login page
+          window.location.href = "login.html";
+        }
+      });
+    }
+
+    // Select conversation
+    function selectConversation(userId) {
+      // Remove active class from all conversation items
+      const conversations = document.querySelectorAll('.conversation-item');
+      conversations.forEach(conv => conv.classList.remove('active'));
+
+      // Add active class to selected conversation
+      event.currentTarget.classList.add('active');
+
+      // Update chat header with selected user name
+      const userName = event.currentTarget.querySelector('.conversation-name').textContent;
+      document.querySelector('.chat-title').textContent = userName;
+
+      // In a real implementation, you would load messages for this conversation
+      // For now, we'll just clear the chat area and show a message
+      const chatArea = document.getElementById('chatMessages');
+      chatArea.innerHTML = '';
+      chatArea.innerHTML = '<div class="message received">ສະບາຍດີ! ຂ້ອຍແດ່ງຈົບແລ້ວ ເຈົ້າສາມາດເລີ່ມສົນທະນາກັບຂ້ອຍໄດ້ຕອນນີ້ 😊</div>';
+    }
+
+    // Send message
+    function sendMessage() {
+      const messageInput = document.getElementById('messageInput');
+      const message = messageInput.value.trim();
+
+      if (message) {
+        // Create message element
+        const messageElement = document.createElement('div');
+        messageElement.classList.add('message', 'sent');
+        messageElement.innerHTML = message + '<div class="message-time">' + getCurrentTime() + '</div>';
+
+        // Add to chat area
+        const chatArea = document.getElementById('chatMessages');
+        chatArea.appendChild(messageElement);
+
+        // Clear input
+        messageInput.value = '';
+
+        // Scroll to bottom
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        // Simulate reply after delay
+        setTimeout(simulateReply, 1000);
+      }
+    }
+
+    // Handle Enter key press
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        sendMessage();
+      }
+    }
+
+    // Simulate reply from other user
+    function simulateReply() {
+      const replies = [
+        "ຂອບໃຈສຳລັບຂໍ້ຄວາມຂອງເຈົ້າ 😊",
+        "ຂ້ອຍກໍຄິດເຖິງເຈົ້າຄືກັນ!",
+        "ມື້ອື່ນພວກເຮົາມາພົບກັນອີກໄດ້ບໍ?",
+        "ຂ້ອຍມີເລື່ອງດີໆ ຈະບອກເຈົ້າພາຍຫຼັງນີ້",
+        "ເຈົ້າເປັນຄົນທີ່ດີຫຼາຍ ສຳລັບຂ້ອຍ"
+      ];
+
+      const randomReply = replies[Math.floor(Math.random() * replies.length)];
+
+      const messageElement = document.createElement('div');
+      messageElement.classList.add('message', 'received');
+      messageElement.innerHTML = randomReply + '<div class="message-time">' + getCurrentTime() + '</div>';
+
+      const chatArea = document.getElementById('chatMessages');
+      chatArea.appendChild(messageElement);
+
+      // Scroll to bottom
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    // Check online status from Firebase
+    function updateOnlineUsers() {
+      const db = firebase.firestore();
+
+      // Query users who are currently online
+      db.collection("users")
+        .where("isOnline", "==", true)
+        .get()
+        .then((querySnapshot) => {
+          const onlineUsersList = document.querySelector('.online-users-list');
+          const titleElement = onlineUsersList.querySelector('.online-users-title');
+
+          // Clear existing user list except for title
+          const newHtml = titleElement.outerHTML;
+          onlineUsersList.innerHTML = newHtml;
+
+          let onlineCount = 0;
+
+          querySnapshot.forEach((doc) => {
+            const userData = doc.data();
+
+            // Create user item element
+            const userItem = document.createElement('div');
+            userItem.className = 'online-user-item';
+            userItem.innerHTML = `
+              <img src="${userData.profilePic || 'https://via.placeholder.com/30'}" alt="ຮູບໂປຣຟາຍ" class="online-user-avatar">
+              <span class="online-user-name">${userData.name}</span>
+            `;
+
+            onlineUsersList.appendChild(userItem);
+            onlineCount++;
+          });
+
+          // Update online count
+          document.getElementById('online-count').textContent = onlineCount;
+        })
+        .catch((error) => {
+          console.error("Error getting online users: ", error);
+        });
+    }
+
+    // Update user's online status when page loads
+    function setUserOnlineStatus(isOnline) {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          const db = firebase.firestore();
+          db.collection("users").doc(user.uid).update({
+            isOnline: isOnline,
+            lastSeen: firebase.firestore.FieldValue.serverTimestamp()
+          }).catch((error) => {
+            console.error("Error updating online status: ", error);
+          });
+        }
+      });
+    }
+
+    // Set user as online when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      setUserOnlineStatus(true);
+      // Update online users list initially
+      updateOnlineUsers();
+    });
+
+    // Set user as offline when leaving page
+    window.addEventListener('beforeunload', function() {
+      setUserOnlineStatus(false);
+    });
+
+    // Check online status periodically
+    setInterval(updateOnlineUsers, 10000); // Update every 10 seconds
+
+    // Function to handle real-time messaging
+    function setupMessaging() {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          // Listen for incoming messages in real-time
+          const db = firebase.firestore();
+          const messagesRef = db.collection("messages");
+
+          // Query for messages involving the current user
+          messagesRef
+            .where("participants", "array-contains", user.uid)
+            .orderBy("timestamp")
+            .onSnapshot((snapshot) => {
+              const chatArea = document.getElementById('chatMessages');
+              chatArea.innerHTML = ''; // Clear existing messages
+
+              snapshot.docChanges().forEach(change => {
+                if (change.type === "added") {
+                  const msg = change.doc.data();
+                  const msgEl = createMessageElement(msg);
+                  chatArea.appendChild(msgEl);
+                }
+              });
+
+              // Scroll to bottom
+              chatArea.scrollTop = chatArea.scrollHeight;
+            });
+        }
+      });
+    }
+
+    // Create message element based on sender
+    function createMessageElement(message) {
+      const messageEl = document.createElement('div');
+      messageEl.classList.add('message');
+
+      // Check if message is from current user
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          if (message.senderId === user.uid) {
+            messageEl.classList.add('sent');
+          } else {
+            messageEl.classList.add('received');
+          }
+        }
+      });
+
+      messageEl.innerHTML = `
+        ${message.text}
+        <div class="message-time">${formatTime(message.timestamp)}</div>
+      `;
+
+      return messageEl;
+    }
+
+    // Format timestamp to readable time
+    function formatTime(timestamp) {
+      if (timestamp && timestamp.toDate) {
+        const date = timestamp.toDate();
+        return date.getHours().toString().padStart(2, '0') + ':' + date.getMinutes().toString().padStart(2, '0');
+      } else {
+        return getCurrentTime();
+      }
+    }
+
+    // Send message to Firebase
+    function sendMessage() {
+      const messageInput = document.getElementById('messageInput');
+      const message = messageInput.value.trim();
+
+      if (message) {
+        firebase.auth().onAuthStateChanged(user => {
+          if (user) {
+            // Get current selected user (would be set when opening conversation)
+            const receiverId = window.currentSelectedUser || 'defaultReceiverId'; // Would be replaced with actual selected user ID
+
+            // Create message document
+            const db = firebase.firestore();
+            const messageData = {
+              text: message,
+              senderId: user.uid,
+              receiverId: receiverId,
+              participants: [user.uid, receiverId],
+              timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+              isRead: false
+            };
+
+            // Add message to database
+            db.collection("messages").add(messageData)
+              .then(() => {
+                // Clear input
+                messageInput.value = '';
+
+                // Update UI with sent message immediately to improve UX
+                const chatArea = document.getElementById('chatMessages');
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message', 'sent');
+                messageElement.innerHTML = message + '<div class="message-time">' + getCurrentTime() + '</div>';
+                chatArea.appendChild(messageElement);
+
+                // Scroll to bottom
+                chatArea.scrollTop = chatArea.scrollHeight;
+              })
+              .catch((error) => {
+                console.error("Error sending message: ", error);
+                alert("ເກີດຂໍ້ຜິດພາດໃນການສົ່ງຂໍ້ຄວາມ: " + error.message);
+              });
+          } else {
+            alert("ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນສົ່ງຂໍ້ຄວາມ");
+          }
+        });
+      }
+    }
+
+    // Update selected user when conversation is chosen
+    function selectConversation(userId) {
+      // Remove active class from all conversation items
+      const conversations = document.querySelectorAll('.conversation-item');
+      conversations.forEach(conv => conv.classList.remove('active'));
+
+      // Add active class to selected conversation
+      event.currentTarget.classList.add('active');
+
+      // Store selected user ID globally
+      window.currentSelectedUser = userId;
+
+      // Check if user is matched before allowing conversation
+      checkMatchStatus(userId, function(isMatched) {
+        if (isMatched) {
+          // Update chat header with selected user name
+          const userName = event.currentTarget.querySelector('.conversation-name').textContent;
+          document.querySelector('.chat-title').textContent = userName;
+
+          // Load messages for this conversation
+          loadMessages(userId);
+        } else {
+          // Show message that users are not matched
+          document.querySelector('.chat-title').textContent = 'ບໍ່ສາມາດສົນທະນາ';
+          const chatArea = document.getElementById('chatMessages');
+          chatArea.innerHTML = `
+            <div class="message received">ຂໍອະໄພ, ທ່ານຍັງບໍ່ໄດ້ Match ກັບຜູ້ໃຊ້ງານຄົນນີ້. ກະລຸນາໄປທັກຜູ້ໃຊ້ງານນີ້ກ່ອນຈາກໜ້າຫຼັກ ແລ້ວຈຶ່ງສາມາດສົນທະນາກັນໄດ້.</div>
+            <div class="message received">ທ່ານສາມາດກັບໄປໜ້າຫຼັກໄດ້ໂດຍກົດປຸ່ມຂ້າງລຸ່ມນີ້.</div>
+            <div class="message received" onclick="window.location.href='index.html'" style="cursor: pointer; background: #4CAF50; color: white; text-align: center; border-radius: 18px;">
+              <i class="fas fa-home"></i> ໄປໜ້າຫຼັກ
+            </div>
+          `;
+        }
+      });
+    }
+
+    // Check if two users are matched
+    function checkMatchStatus(userId, callback) {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          const currentUserId = user.uid;
+          const db = firebase.firestore();
+
+          // Check if there's a match record between current user and selected user
+          db.collection("matches")
+            .where("userId1", "in", [currentUserId, userId])
+            .where("userId2", "in", [currentUserId, userId])
+            .get()
+            .then((querySnapshot) => {
+              if (!querySnapshot.empty) {
+                // Check if both userIds match in the same document
+                let isMatched = false;
+                querySnapshot.forEach((doc) => {
+                  const matchData = doc.data();
+                  if ((matchData.userId1 === currentUserId && matchData.userId2 === userId) ||
+                      (matchData.userId1 === userId && matchData.userId2 === currentUserId)) {
+                    isMatched = true;
+                  }
+                });
+                callback(isMatched);
+              } else {
+                callback(false);
+              }
+            })
+            .catch((error) => {
+              console.error("Error checking match status: ", error);
+              callback(false);
+            });
+        } else {
+          callback(false);
+        }
+      });
+    }
+
+    // Load messages for a conversation
+    function loadMessages(userId) {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          const currentUserId = user.uid;
+          const db = firebase.firestore();
+
+          // Query messages between current user and selected user
+          db.collection("messages")
+            .where("participants", "array-contains", currentUserId)
+            .where("participants", "array-contains", userId)
+            .orderBy("timestamp")
+            .onSnapshot((querySnapshot) => {
+              const chatArea = document.getElementById('chatMessages');
+              chatArea.innerHTML = ''; // Clear existing messages
+
+              querySnapshot.forEach((doc) => {
+                const msg = doc.data();
+                const msgEl = createMessageElement(msg);
+                chatArea.appendChild(msgEl);
+              });
+
+              // Scroll to bottom
+              chatArea.scrollTop = chatArea.scrollHeight;
+            });
+        }
+      });
+    }
+
+    // Initialize messaging when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      setupMessaging();
+    });
+
+    // Get current time in HH:MM format
+    function getCurrentTime() {
+      const now = new Date();
+      return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ໂປຣຟາຍ | ຫາຄູ່ຮັກ 💖</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Lao', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ff9a8b);
+      min-height: 100vh;
+      padding: 20px;
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated hearts background */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      animation: float 6s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.90);
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+      overflow: hidden;
+      backdrop-filter: blur(15px);
+      position: relative;
+      z-index: 10;
+      margin: 20px auto;
+      transform: scale(1);
+      transition: transform 0.3s ease;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .container:hover {
+      transform: scale(1.02);
+    }
+
+    .profile-header {
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffafaf);
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-header:before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+      animation: rotate 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .profile-header h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+      position: relative;
+      z-index: 1;
+      font-weight: 700;
+    }
+
+    .profile-header p {
+      font-size: 17px;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-info {
+      padding: 35px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-picture-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-pic-container {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 15px;
+      border: 5px solid #ffafbd;
+      position: relative;
+    }
+
+    .profile-pic-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-pic-container .change-pic-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .input-group input, .input-group textarea, .input-group select {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #ffafbd;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: 'Noto Sans Lao', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .input-group input:focus, .input-group textarea:focus, .input-group select:focus {
+      outline: none;
+      border-color: #ff6b6b;
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.3);
+    }
+
+    .input-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-size: 19px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      margin-top: 20px;
+      box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+    }
+
+    .save-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(255, 107, 107, 0.7);
+    }
+
+    .back-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn i {
+      margin-right: 5px;
+    }
+
+    .input-section {
+      margin-top: 20px;
+    }
+
+    .input-section h2 {
+      font-size: 24px;
+      color: #ff6b6b;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eee;
+    }
+
+    /* Scroll to top button */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .scroll-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated hearts background -->
+  <div class="hearts" id="hearts-container"></div>
+
+  <div class="container">
+    <div class="profile-header">
+      <h1><i class="fas fa-user-edit"></i> ໂປຣຟາຍຂອງຂ້ອຍ</h1>
+      <p>ແກ້ໄຂຂໍ້ມູນສ່ວນຕົວຂອງເຈົ້າ</p>
+    </div>
+
+    <div class="profile-info">
+      <button class="back-btn" onclick="goBack()">
+        <i class="fas fa-arrow-left"></i> ກັບໄປ
+      </button>
+
+      <div class="profile-picture-section">
+        <div class="profile-pic-container">
+          <img id="profile-pic-preview" src="https://via.placeholder.com/150" alt="ຮູບໂປຣຟາຍ">
+          <button class="change-pic-btn" onclick="document.getElementById('profile-pic-input').click()">
+            <i class="fas fa-camera"></i>
+          </button>
+          <input type="file" id="profile-pic-input" accept="image/*" style="display: none;" onchange="previewProfilePic(event)">
+        </div>
+        <h2 id="user-name-display">ຊື່ຜູ້ໃຊ້ງານ</h2>
+        <p id="user-email-display">ອີເມວຂອງຜູ້ໃຊ້ງານ</p>
+      </div>
+
+      <div class="input-section">
+        <h2><i class="fas fa-user"></i> ຂໍ້ມູນພື້ນຖານ</h2>
+
+        <div class="input-group">
+          <label for="full-name">ຊື່ ແລະ ນາມສະກຸນ</label>
+          <input type="text" id="full-name" placeholder="ປ້ອນຊື່ ແລະ ນາມສະກຸນຂອງເຈົ້າ">
+        </div>
+
+        <div class="input-group">
+          <label for="bio">ລາຍລະອຽດຕົນ</label>
+          <textarea id="bio" placeholder="ເວົ້າບາງຢ່າງກ່ຽວກັບຕົວເຈົ້າເອງ..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="age">ອາຍຸ</label>
+          <input type="number" id="age" placeholder="ປ້ອນອາຍຸຂອງເຈົ້າ">
+        </div>
+
+        <div class="input-group">
+          <label for="gender">ເພດ</label>
+          <select id="gender">
+            <option value="">ເລືອກເພດ</option>
+            <option value="male">ຊາຍ</option>
+            <option value="female">ຍິງ</option>
+            <option value="other">ອື່ນໆ</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="location">ທີ່ຢູ່</label>
+          <input type="text" id="location" placeholder="ປ້ອນທີ່ຢູ່ຂອງເຈົ້າ">
+        </div>
+      </div>
+
+      <div class="input-section">
+        <h2><i class="fas fa-heart"></i> ຂໍ້ມູນຄວາມສົນໃຈ</h2>
+
+        <div class="input-group">
+          <label for="interests">ຄວາມສົນໃຈ</label>
+          <textarea id="interests" placeholder="ປ້ອນສິ່ງທີ່ເຈົ້າສົນໃຈ..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="looking-for">ກຳລັງຊອກຫາ</label>
+          <select id="looking-for">
+            <option value="">ເລືອກສິ່ງທີ່ເຈົ້າກຳລັງຊອກຫາ</option>
+            <option value="friendship">ມິດຕະພາບ</option>
+            <option value="dating">ຄົບຫາດ້ວຍຄວາມຮັກ</option>
+            <option value="long-term">ຄວາມສຳພັນທີ່ຍືນຍົງ</option>
+            <option value="short-term">ຄວາມສຳພັນທີ່ສັ້ນ</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="save-btn" onclick="saveProfile()">
+        <i class="fas fa-save"></i> ບັນທຶກຂໍ້ມູນ
+      </button>
+    </div>
+  </div>
+
+  <!-- Scroll to top button -->
+  <button class="scroll-to-top" id="scrollToTopBtn">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    // Create animated hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      const heartCount = 20;
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('i');
+        heart.classList.add('fas', 'fa-heart', 'heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        heart.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(heart);
+      }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      createHearts();
+      loadUserProfile();
+    });
+
+    // ດຶງຂໍ້ມູນຜູ້ໃຊ້ງານ
+    function loadUserProfile() {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          // ດຶງຂໍ້ມູນຈາກຖານຂໍ້ມູນໃນ real-time
+          const db = firebase.firestore();
+          const userRef = db.collection("users").doc(user.uid);
+
+          // Listen for changes to user document
+          userRef.onSnapshot(doc => {
+            if (doc.exists) {
+              const userData = doc.data();
+              document.getElementById("user-name-display").textContent = userData.name;
+              document.getElementById("user-email-display").textContent = user.email;
+              document.getElementById("profile-pic-preview").src = userData.profilePic || "https://via.placeholder.com/150";
+
+              // ກຳນົດຂໍ້ມູນໃສ່ຟອມ
+              document.getElementById("full-name").value = userData.name || "";
+              document.getElementById("bio").value = userData.bio || "";
+              document.getElementById("age").value = userData.age || "";
+              document.getElementById("gender").value = userData.gender || "";
+              document.getElementById("location").value = userData.location || "";
+              document.getElementById("interests").value = userData.interests || "";
+              document.getElementById("looking-for").value = userData.lookingFor || "";
+            }
+          });
+        } else {
+          // ຖ້າບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ, ນຳທິດໄປໜ້າເຂົ້າສູ່ລະບົບ
+          window.location.href = "login.html";
+        }
+      });
+    }
+
+    // ພະຍາຍາມຮູບໂປຣຟາຍໃໝ່
+    function previewProfilePic(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("profile-pic-preview").src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // ບັນທຶກຂໍ້ມູນໂປຣຟາຍ
+    function saveProfile() {
+      firebase.auth().onAuthStateChanged(user => {
+        if (user) {
+          const db = firebase.firestore();
+
+          // ກ້ອງກັບຂໍ້ມູນຈາກຟອມ
+          const profileData = {
+            name: document.getElementById("full-name").value,
+            bio: document.getElementById("bio").value,
+            age: parseInt(document.getElementById("age").value) || 0,
+            gender: document.getElementById("gender").value,
+            location: document.getElementById("location").value,
+            interests: document.getElementById("interests").value,
+            lookingFor: document.getElementById("looking-for").value,
+            profilePic: document.getElementById("profile-pic-preview").src,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+
+          // ອັບເດດຂໍ້ມູນໃນຖານຂໍ້ມູນ
+          db.collection("users").doc(user.uid).set(profileData, { merge: true })
+            .then(() => {
+              alert("ບັນທຶກຂໍ້ມູນໂປຣຟາຍສຳເລັດ!");
+              // ພາກັບໄປໜ້າຫຼັກຫຼັງຈາກບັນທຶກສຳເລັດ
+              setTimeout(function() {
+                window.location.href = "index.html";
+              }, 1000); // ລໍຖ້າ 1 ວິນາທີກ່ອນກັບໄປໜ້າຫຼັກ
+            })
+            .catch((error) => {
+              alert("ເກີດຂໍ້ຜິດພາດໃນການບັນທຶກຂໍ້ມູນ: " + error.message);
+            });
+        } else {
+          // ຖ້າບໍ່ມີຜູ້ໃຊ້ງານເຂົ້າສູ່ລະບົບ, ນຳທິດໄປໜ້າເຂົ້າສູ່ລະບົບ
+          alert("ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນ");
+          window.location.href = "login.html";
+        }
+      });
+    }
+
+    function goBack() {
+      window.history.back();
+    }
+
+    // Scroll to top functionality
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+
+    // Show or hide the button based on scroll position
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 300) {
+        scrollToTopBtn.classList.add('show');
+      } else {
+        scrollToTopBtn.classList.remove('show');
+      }
+    });
+
+    // Scroll to top when button is clicked
+    scrollToTopBtn.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  </script>
+</body>
+</html>

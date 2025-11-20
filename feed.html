@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ຟີດຂອງຂ້ອຍ | ຫາຄູ່ຮັກ 💖</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans Lao', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0, #ff9a8b);
+      min-height: 100vh;
+      padding: 20px;
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated hearts background */
+    .hearts {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.5);
+      animation: float 6s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.7;
+      }
+      90% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: rgba(255, 255, 255, 0.90);
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(255, 107, 107, 0.3);
+      overflow: hidden;
+      backdrop-filter: blur(15px);
+      position: relative;
+      z-index: 10;
+      margin: 20px auto;
+      padding: 25px;
+    }
+
+    .header {
+      text-align: center;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e, #ffafaf);
+      color: white;
+      padding: 25px;
+      border-radius: 20px;
+      margin-bottom: 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .header p {
+      font-size: 17px;
+      opacity: 0.95;
+    }
+
+    .post-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .post-media {
+      width: 100%;
+      max-height: 500px;
+      object-fit: cover;
+    }
+
+    .post-info {
+      padding: 20px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .author-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .author-info h3 {
+      margin: 0 0 5px 0;
+      color: #ff6b6b;
+    }
+
+    .author-info p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .post-description {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 20px;
+      padding: 15px 0;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      font-size: 16px;
+      color: #666;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    .action-btn:hover {
+      color: #ff6b6b;
+    }
+
+    .action-btn.liked {
+      color: #ff6b6b;
+    }
+
+    .comments-section {
+      padding: 15px 20px;
+      background: #f9f9f9;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .comment {
+      margin: 10px 0;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .comment:last-child {
+      border-bottom: none;
+    }
+
+    .comment-author {
+      font-weight: bold;
+      color: #ff6b6b;
+      margin-right: 5px;
+    }
+
+    .comment-text {
+      color: #555;
+    }
+
+    .add-comment {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .add-comment input {
+      flex: 1;
+      padding: 10px 15px;
+      border: 2px solid #ffafbd;
+      border-radius: 25px;
+      font-size: 16px;
+      font-family: 'Noto Sans Lao', sans-serif;
+    }
+
+    .add-comment button {
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 20px;
+      cursor: pointer;
+    }
+
+    .back-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 20px;
+    }
+
+    .back-btn i {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated hearts background -->
+  <div class="hearts" id="hearts-container"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1><i class="fas fa-rss"></i> ຟີດຂອງຂ້ອຍ</h1>
+      <p>ເບິ່ງໂພສລ່າສຸດຈາກຄົນທີ່ເຈົ້າຕິດຕາມ</p>
+    </div>
+
+    <button class="back-btn" onclick="goBack()">
+      <i class="fas fa-arrow-left"></i> ກັບໄປ
+    </button>
+
+    <!-- Post cards will be loaded here -->
+    <div id="posts-container">
+      <!-- Example post card (will be generated dynamically) -->
+      <div class="post-card">
+        <img src="https://via.placeholder.com/800x500" alt="ຮູບພາບໂພສ" class="post-media">
+        <div class="post-info">
+          <div class="post-author">
+            <img src="https://via.placeholder.com/50x50" alt="ໂປຣຟາຍ" class="author-avatar">
+            <div class="author-info">
+              <h3>ນ້ອງອົມ</h3>
+              <p>2 ນາທີກ່ອນນີ້</p>
+            </div>
+          </div>
+          <div class="post-description">
+            ມາກິນເຂົ້າເຊົ້າກັນມ່ວນໆ ທີ່ຮ້ານອົມມະຍອມ ❤️
+          </div>
+          <div class="post-actions">
+            <button class="action-btn" onclick="toggleLike(this)">
+              <i class="fas fa-heart"></i> ຖືກໃຈ (24)
+            </button>
+            <button class="action-btn">
+              <i class="fas fa-comment"></i> ຄຳເຫັນ (5)
+            </button>
+            <button class="action-btn">
+              <i class="fas fa-share"></i> ແບ່ງປັນ
+            </button>
+          </div>
+        </div>
+        <div class="comments-section">
+          <div class="comment">
+            <span class="comment-author">ພີ່ນ້ອຍ:</span>
+            <span class="comment-text">ສວຍແທ້ ຢາກໄປກິນກັບເຈົ້າຈັງ ເຈົ້າອາຍຸເທົ່າໃດແລ້ວ?</span>
+          </div>
+          <div class="comment">
+            <span class="comment-author">ນ້ອງຕົ້ງ:</span>
+            <span class="comment-text">ຮ້ານໃດເບິ່ງອົມມະຍອມຈັງ ຂ້ອຍຢາກໄປລອງແລ້ວວ</span>
+          </div>
+          <div class="add-comment">
+            <input type="text" placeholder="ພິມຄຳເຫັນຂອງເຈົ້າ...">
+            <button>ສົ່ງ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Another sample post -->
+      <div class="post-card">
+        <img src="https://via.placeholder.com/800x500?text=Video+Post" alt="ວິດີໂອໂພສ" class="post-media">
+        <div class="post-info">
+          <div class="post-author">
+            <img src="https://via.placeholder.com/50x50?text=ພ" alt="ໂປຣຟາຍ" class="author-avatar">
+            <div class="author-info">
+              <h3>ພີ່ນ້ອຍ</h3>
+              <p>1 ວັນກ່ອນນີ້</p>
+            </div>
+          </div>
+          <div class="post-description">
+            ຢາກໃຫ້ໃຜສັກຢາກັບຂ້ອຍແດ່ ຂ້ອຍຢູ່ນະຄອນຫຼວງ 😅
+          </div>
+          <div class="post-actions">
+            <button class="action-btn liked" onclick="toggleLike(this)">
+              <i class="fas fa-heart"></i> ຖືກໃຈ (128)
+            </button>
+            <button class="action-btn">
+              <i class="fas fa-comment"></i> ຄຳເຫັນ (22)
+            </button>
+            <button class="action-btn">
+              <i class="fas fa-share"></i> ແບ່ງປັນ
+            </button>
+          </div>
+        </div>
+        <div class="comments-section">
+          <div class="comment">
+            <span class="comment-author">ນ້ອງອົມ:</span>
+            <span class="comment-text">ພີ່ນ້ອຍ ຂ້ອຍຖືກໃຈເຈົ້າມາກວ່າ 3 ເດືອນແລ້ວ ແຕ່ບໍ່ກ້້າໄປທັກ 😭</span>
+          </div>
+          <div class="comment">
+            <span class="comment-author">ເຈົ້າ:</span>
+            <span class="comment-text">ເຈົ້າກໍສວຍດອກ ໄປແບບນີ້ເລີຍ ພີ່ນ້ອຍ ❤️</span>
+          </div>
+          <div class="add-comment">
+            <input type="text" placeholder="ພິມຄຳເຫັນຂອງເຈົ້າ...">
+            <button>ສົ່ງ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script>
+    // Create animated hearts
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      const heartCount = 20;
+
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('i');
+        heart.classList.add('fas', 'fa-heart', 'heart');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDelay = Math.random() * 5 + 's';
+        heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        heart.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(heart);
+      }
+    }
+
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      createHearts();
+      loadPostsFromFirebase(); // Load posts when page loads
+    });
+
+    function goBack() {
+      window.history.back();
+    }
+
+    // Load posts from Firebase
+    async function loadPostsFromFirebase() {
+      const postsContainer = document.getElementById('posts-container');
+      const db = firebase.firestore();
+
+      try {
+        // Query posts from Firestore, ordered by timestamp (newest first)
+        const postsQuery = await db.collection('posts')
+          .orderBy('timestamp', 'desc')
+          .get();
+
+        // Clear existing posts
+        postsContainer.innerHTML = '';
+
+        if (postsQuery.empty) {
+          postsContainer.innerHTML = '<div class="no-posts">ບໍ່ມີໂພສໃດໆຢູ່ນີ້. ກະລຸນາໂພສຫຍັງກ່ອນເພື່ອເລີ່ມຕົ້ນ!</div>';
+          return;
+        }
+
+        // Loop through each post and create post elements
+        postsQuery.forEach(doc => {
+          const postData = doc.data();
+          const postElement = createPostElement(postData, doc.id);
+          postsContainer.appendChild(postElement);
+        });
+      } catch (error) {
+        console.error('Error loading posts:', error);
+        postsContainer.innerHTML = '<div class="error">ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດຂໍ້ມູນ. ກະລຸນາລອງໃໝ່ອີກຄັ້ງ.</div>';
+      }
+    }
+
+    // Create post element dynamically
+    function createPostElement(postData, postId) {
+      const postCard = document.createElement('div');
+      postCard.className = 'post-card';
+
+      // Determine if media is image or video
+      const mediaTag = postData.mediaType === 'video'
+        ? `<video controls class="post-media" onclick="openFullscreen(this)">
+             <source src="${postData.mediaUrl}" type="video/mp4">
+             ວິດີໂອບໍ່ສາມາດສະແດງຜົນໄດ້
+           </video>`
+        : `<img src="${postData.mediaUrl}" alt="ຮູບພາບໂພສ" class="post-media" onclick="openFullscreen(this)">`;
+
+      postCard.innerHTML = `
+        ${mediaTag}
+        <div class="post-info">
+          <div class="post-author">
+            <img src="${postData.userProfilePic || 'https://via.placeholder.com/50x50'}" alt="ໂປຣຟາຍ" class="author-avatar">
+            <div class="author-info">
+              <h3>${postData.userName || 'ບໍ່ລະບຸຊື່'}</h3>
+              <p>${formatTime(postData.timestamp)}</p>
+            </div>
+          </div>
+          <div class="post-description">
+            ${postData.description || ''}
+          </div>
+          <div class="post-actions">
+            <button class="action-btn ${postData.likes && postData.likes.includes(firebase.auth().currentUser?.uid) ? 'liked' : ''}"
+                    data-post-id="${postId}"
+                    onclick="toggleLike('${postId}', this)">
+              <i class="fas fa-heart ${postData.likes && postData.likes.includes(firebase.auth().currentUser?.uid) ? 'liked' : ''}"></i>
+              ຖືກໃຈ (${postData.likes ? postData.likes.length : 0})
+            </button>
+            <button class="action-btn" onclick="toggleComments('${postId}')">
+              <i class="fas fa-comment"></i> ຄຳເຫັນ (${postData.comments ? postData.comments.length : 0})
+            </button>
+            <button class="action-btn">
+              <i class="fas fa-share"></i> ແບ່ງປັນ
+            </button>
+          </div>
+        </div>
+        <div class="comments-section" id="comments-${postId}" style="display: none;">
+          <div class="comments-list">
+            ${(postData.comments || []).map(comment => `
+              <div class="comment">
+                <span class="comment-author">${comment.userName}:</span>
+                <span class="comment-text">${comment.text}</span>
+              </div>
+            `).join('')}
+          </div>
+          <div class="add-comment">
+            <input type="text" placeholder="ພິມຄຳເຫັນຂອງເຈົ້າ..." data-post-id="${postId}">
+            <button onclick="addComment('${postId}')">ສົ່ງ</button>
+          </div>
+        </div>
+      `;
+      return postCard;
+    }
+
+    // Format timestamp to readable time
+    function formatTime(timestamp) {
+      if (!timestamp) return 'ບໍ່ລະບຸເວລາ';
+
+      const date = timestamp.toDate();
+      const now = new Date();
+      const diffMs = now - date;
+      const diffMins = Math.round(diffMs / 60000);
+
+      if (diffMins < 1) return 'ພຽງເຊົ້ານີ້';
+      if (diffMins < 60) return `${diffMins} ນາທີກ່ອນນີ້`;
+      if (diffMins < 1440) return `${Math.floor(diffMins / 60)} ຊົ່ວໂມງກ່ອນນີ້`;
+      return `${Math.floor(diffMins / 1440)} ມື້ກ່ອນນີ້`;
+    }
+
+    // Toggle like
+    async function toggleLike(postId, button) {
+      const user = firebase.auth().currentUser;
+      if (!user) {
+        alert('ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນ');
+        return;
+      }
+
+      const db = firebase.firestore();
+      const postRef = db.collection('posts').doc(postId);
+      const userId = user.uid;
+      const icon = button.querySelector('i');
+      const countText = button.textContent.trim();
+      const currentCount = parseInt(countText.match(/\d+/)[0]);
+      const isLiked = button.classList.contains('liked');
+
+      try {
+        if (isLiked) {
+          // Unlike
+          await postRef.update({
+            likes: firebase.firestore.FieldValue.arrayRemove(userId)
+          });
+          button.classList.remove('liked');
+          icon.classList.remove('liked');
+          button.innerHTML = `<i class="fas fa-heart"></i> ຖືກໃຈ (${currentCount - 1})`;
+        } else {
+          // Like
+          await postRef.update({
+            likes: firebase.firestore.FieldValue.arrayUnion(userId)
+          });
+          button.classList.add('liked');
+          icon.classList.add('liked');
+          button.innerHTML = `<i class="fas fa-heart liked"></i> ຖືກໃຈ (${currentCount + 1})`;
+        }
+      } catch (error) {
+        console.error('Error updating like:', error);
+        alert('ເກີດຂໍ້ຜິດພາດໃນການຖືກໃຈ: ' + error.message);
+      }
+    }
+
+    // Toggle comments section visibility
+    function toggleComments(postId) {
+      const commentsSection = document.getElementById(`comments-${postId}`);
+      commentsSection.style.display = commentsSection.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Add comment
+    async function addComment(postId) {
+      const user = firebase.auth().currentUser;
+      if (!user) {
+        alert('ກະລຸນາເຂົ້າສູ່ລະບົບກ່ອນ');
+        return;
+      }
+
+      const inputField = document.querySelector(`input[data-post-id="${postId}"]`);
+      const commentText = inputField.value.trim();
+      if (!commentText) {
+        alert('ກະລຸນາປ້ອນຄຳເຫັນກ່ອນ');
+        return;
+      }
+
+      try {
+        const db = firebase.firestore();
+        const postRef = db.collection('posts').doc(postId);
+
+        // Get user info to include in comment
+        const userDoc = await db.collection('users').doc(user.uid).get();
+        const userData = userDoc.data();
+
+        const newComment = {
+          userId: user.uid,
+          userName: userData?.name || 'ຜູ້ໃຊ້ບໍ່ລະບຸ',
+          text: commentText,
+          timestamp: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        // Add comment to post
+        await postRef.update({
+          comments: firebase.firestore.FieldValue.arrayUnion(newComment)
+        });
+
+        // Clear input
+        inputField.value = '';
+
+        // Reload comments
+        loadPostsFromFirebase();
+      } catch (error) {
+        console.error('Error adding comment:', error);
+        alert('ເກີດຂໍ້ຜິດພາດໃນການແນັບຄຳເຫັນ: ' + error.message);
+      }
+    }
+
+    // Open media in fullscreen
+    function openFullscreen(element) {
+      if (element.requestFullscreen) {
+        element.requestFullscreen();
+      } else if (element.mozRequestFullScreen) { /* Firefox */
+        element.mozRequestFullScreen();
+      } else if (element.webkitRequestFullscreen) { /* Chrome, Safari & Opera */
+        element.webkitRequestFullscreen();
+      } else if (element.msRequestFullscreen) { /* IE/Edge */
+        element.msRequestFullscreen();
+      }
+    }
+
+    // Check for new notifications
+    function checkNotifications() {
+      const user = firebase.auth().currentUser;
+      if (!user) return;
+
+      const db = firebase.firestore();
+      const notificationsRef = db.collection('notifications')
+        .where('recipientId', '==', user.uid)
+        .where('isRead', '==', false);
+
+      notificationsRef.onSnapshot(snapshot => {
+        const unreadCount = snapshot.size;
+        if (unreadCount > 0) {
+          // Show notification badge
+          showNotificationBadge(unreadCount);
+
+          // Show alert for new notifications
+          snapshot.docChanges().forEach(change => {
+            if (change.type === 'added') {
+              const notification = change.doc.data();
+              showNotificationAlert(notification);
+            }
+          });
+        }
+      });
+    }
+
+    // Show notification badge
+    function showNotificationBadge(count) {
+      // Create or update notification badge element
+      let badge = document.getElementById('notification-badge');
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.id = 'notification-badge';
+        badge.style.position = 'fixed';
+        badge.style.top = '20px';
+        badge.style.right = '20px';
+        badge.style.backgroundColor = '#ff6b6b';
+        badge.style.color = 'white';
+        badge.style.borderRadius = '50%';
+        badge.style.padding = '8px 12px';
+        badge.style.fontSize = '14px';
+        badge.style.zIndex = '1000';
+        badge.style.boxShadow = '0 4px 10px rgba(0,0,0,0.3)';
+        document.body.appendChild(badge);
+      }
+      badge.textContent = count;
+    }
+
+    // Show notification alert
+    function showNotificationAlert(notification) {
+      const message = notification.type === 'like'
+        ? `ຜູ້ໃຊ້ງານ "${notification.senderName}" ຖືກໃຈໂພສຂອງເຈົ້າ! 💖`
+        : `ຜູ້ໃຊ້ງານ "${notification.senderName}" ສົນທະນາກັບເຈົ້າ`;
+
+      alert(message);
+
+      // Mark notification as read
+      markNotificationAsRead(notification.id);
+    }
+
+    // Mark notification as read
+    async function markNotificationAsRead(notificationId) {
+      const db = firebase.firestore();
+      try {
+        await db.collection('notifications').doc(notificationId).update({
+          isRead: true
+        });
+      } catch (error) {
+        console.error('Error marking notification as read:', error);
+      }
+    }
+
+    // Initialize notification checker when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      createHearts();
+      loadPostsFromFirebase();
+      checkNotifications(); // Start listening for notifications
+    });
+  </script>
+</body>
+</html>
